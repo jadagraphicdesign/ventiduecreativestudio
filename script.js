@@ -169,12 +169,15 @@
         </figure>`).join("")}</div>` : ""}
       ${(c.strategia || []).length ? `<div class="strategia"><p class="strategia__etichetta">La strategia</p><ol>${c.strategia.map((x) => `
         <li><h4>${formatta(x.titolo)}</h4><p>${formatta(x.testo)}</p></li>`).join("")}</ol></div>` : ""}
+      ${(c.caroselli || []).filter((k) => k && (k.slide || []).length).length ? `<div class="caroselli">` : ""}
       ${(c.caroselli || []).filter((k) => k && (k.slide || []).length).map((k) => `
         <div class="carosello">
           <p class="strategia__etichetta">${formatta(k.titolo || "Carosello")}</p>
+          ${k.nota ? `<p class="carosello__nota">${formatta(k.nota)}</p>` : ""}
           <div class="carosello__cornice"><div class="carosello__binario">${k.slide.map((sl, n) => `<img src="${sicuro(sl)}" alt="${sicuro((k.titolo || "Carosello") + " — slide " + (n + 1))}" loading="lazy">`).join("")}</div></div>
-          <div class="carosello__puntini">${k.slide.map((_, n) => `<span class="${n ? "" : "attivo"}"></span>`).join("")}</div>
+          ${k.slide.length > 1 ? `<div class="carosello__frecce"><button class="carosello__freccia" data-dir="-1" aria-label="Slide precedente">←</button><div class="carosello__puntini">${k.slide.map((_, n) => `<span class="${n ? "" : "attivo"}"></span>`).join("")}</div><button class="carosello__freccia" data-dir="1" aria-label="Slide successiva">→</button></div>` : ""}
         </div>`).join("")}
+      ${(c.caroselli || []).filter((k) => k && (k.slide || []).length).length ? `</div>` : ""}
     </article>`;
 
   // Video nella scheda: ripartono sempre dall'inizio
@@ -203,6 +206,7 @@
     });
     box.querySelectorAll(".carosello").forEach((c) => {
       const bin = c.querySelector(".carosello__cornice"); const pt = c.querySelectorAll(".carosello__puntini span");
+      c.querySelectorAll(".carosello__freccia").forEach((f) => f.addEventListener("click", () => bin.scrollBy({ left: bin.clientWidth * +f.dataset.dir, behavior: "smooth" })));
       bin.addEventListener("scroll", () => {
         const i = Math.round(bin.scrollLeft / bin.clientWidth);
         pt.forEach((p, n) => p.classList.toggle("attivo", n === i));

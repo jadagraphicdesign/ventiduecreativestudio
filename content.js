@@ -386,7 +386,17 @@ const SITO = {
           { titolo: "Un sistema grafico coerente", testo: "Etichette rosa e blu, stesso carattere, stessi segni grafici: il feed resta ordinato e ogni contenuto si riconosce come parte della rubrica." },
         ],
         caroselli: [
-          // { titolo: "Titolo del carosello", slide: ["img/social/carosello-1-1.jpg", "img/social/carosello-1-2.jpg"] },
+          {
+            titolo: "Carosello educativo — 3 idee per colazioni",
+            nota: "Ricette semplici con tempi di preparazione: contenuti utili da salvare, che portano il discorso dalla palestra alla vita di tutti i giorni.",
+            slide: ["img/social/colazioni/slide-1.jpg", "img/social/colazioni/slide-2.jpg", "img/social/colazioni/slide-3.jpg", "img/social/colazioni/slide-4.jpg"],
+          },
+          {
+            titolo: "Post educativo — Plank",
+            nota: "Un esercizio, i punti chiave dell’esecuzione: indicazioni brevi e frecce che guidano l’occhio sul corpo.",
+            slide: ["img/social/plank.jpg"],
+          },
+          // Per aggiungere un carosello copia un blocco qui sopra: titolo, nota (facoltativa) e slide in ordine
         ],
       },
     ],
