@@ -834,12 +834,3 @@ h1 em, h2 em, h3 em, .sz__titolo em, .scheda__titolo em, .caso__titolo em { font
 .carosello__frecce .carosello__puntini { margin: 0; }
 .carosello__freccia { width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 1.5px solid var(--inchiostro); background: none; cursor: pointer; font-size: 1rem; color: var(--inchiostro); transition: background .3s, color .3s; }
 .carosello__freccia:hover { background: var(--inchiostro); color: var(--panna); }
-
-/* Email: link + bottone "Copia indirizzo" */
-a.contatto__valore { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .25em; text-decoration-color: var(--accento-3); cursor: pointer; }
-.contatto__copia {
-  align-self: flex-start; margin-top: .4rem; background: none; cursor: pointer; font: inherit; font-size: .8rem; font-weight: var(--peso-medio);
-  color: var(--panna); border: 1.5px solid color-mix(in srgb, var(--panna) 55%, transparent); border-radius: 999px; padding: .4em 1em;
-  transition: background .3s, color .3s;
-}
-.contatto__copia:hover { background: var(--panna); color: var(--accento-2); }

@@ -258,8 +258,7 @@
       <div class="contatto">
         <span class="contatto__tipo">Email</span>
         ${emailOk
-          ? `<a class="contatto__valore" href="mailto:${sicuro(K.email)}">${sicuro(K.email)}</a>
-             <button class="contatto__copia" data-copia="${sicuro(K.email)}">Copia indirizzo</button>`
+          ? `<a class="contatto__valore" href="mailto:${sicuro(K.email)}">${sicuro(K.email)}</a>`
           : `<span class="contatto__valore">${formatta(K.email)}</span>`}
       </div>
       ${K.instagram ? `<div class="contatto">
@@ -271,14 +270,6 @@
     </div>
     ${altri ? `<div class="contatti__altri">${altri}</div>` : ""}
     ${emailOk ? `<a class="bottone bottone--chiaro" href="mailto:${sicuro(K.email)}">Scrivimi una email <span aria-hidden="true">→</span></a>` : ""}`;
-
-  // Copia l'email negli appunti (utile se sul computer non c'è un programma di posta)
-  document.querySelectorAll("[data-copia]").forEach((b) => b.addEventListener("click", async () => {
-    const t = b.dataset.copia;
-    try { await navigator.clipboard.writeText(t); }
-    catch { const r = document.createRange(); const x = document.createElement("span"); x.textContent = t; document.body.appendChild(x); r.selectNodeContents(x); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand("copy"); x.remove(); }
-    const prima = b.textContent; b.textContent = "Copiato ✓"; setTimeout(() => (b.textContent = prima), 1800);
-  }));
 
   /* ---------- FOOTER ---------- */
   $(".piede").innerHTML = `
